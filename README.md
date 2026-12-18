@@ -1,11 +1,8 @@
-## LeetCode C++ DSA Practice
-
-Structured archive of C++ Data Structures & Algorithms solutions focused on optimal complexity, clean code, and edge-case discipline.
+<p align="center">
+  <img src="./assets/header.svg" alt="LeetCode C++ DSA Practice Banner" width="100%" />
+</p>
 
 > **Standards:** Warning-free C++ · `Solution` class format · Explicit Time/Space complexity notes
-
-### Focus Areas
-`Hashing` · `Two Pointers` · `Linked Lists` · `Sorting` · `Core Patterns`
 
 ---
 
