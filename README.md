@@ -5,7 +5,7 @@
 ![LeetHub](https://img.shields.io/badge/Synced%20via-LeetHub--3.0-2EA44F?style=flat-square)
 ![Status](https://img.shields.io/badge/Focus-Clean%20Code%20%26%20TC%2FSC-8A2BE2?style=flat-square)
 
-Personal C++ Data Structures & Algorithms archive focused on clean implementations, edge-case discipline, and time/space complexity analysis.
+###  Curated C++ DSA solutions emphasizing clean code, edge-case handling, and optimal time/space complexity.
 
 - **Focus Areas:** Hashing & Division Rule · Two Pointers · Linked Lists · Sorting · Core Patterns
 - **Workflow:** Local C++ practice → Warning-free `Solution` class → LeetCode & GitHub sync
