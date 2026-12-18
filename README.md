@@ -7,8 +7,11 @@
 
 ###  Curated C++ DSA solutions emphasizing clean code, edge-case handling, and optimal time/space complexity.
 
-- **Focus Areas:** Hashing & Division Rule · Two Pointers · Linked Lists · Sorting · Core Patterns
-- **Workflow:** Local C++ practice → Warning-free `Solution` class → LeetCode & GitHub sync
+- **Focus Areas:**
+  - **Core Data Structures:** Arrays · Strings · Hashing · Linked Lists · Stacks & Queues · Trees & BST · Heaps / Priority Queues · Tries · Graphs · Disjoint Set (Union-Find)
+  - **Algorithms & Patterns:** Two Pointers · Sliding Window · Binary Search · Sorting · Prefix Sum · Recursion & Backtracking · Greedy · Dynamic Programming · Bit Manipulation · Divide & Conquer
+- **Workflow:** Local C++ practice → Warning-free `Solution` class (explicit TC/SC) → LeetCode & GitHub sync
+
 
 ---
 
