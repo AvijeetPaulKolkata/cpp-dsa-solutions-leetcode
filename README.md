@@ -1,29 +1,27 @@
-## ⚡ LeetCode C++ DSA Practice
+## LeetCode C++ DSA Practice
 
-![C++](https://img.shields.io/badge/Language-C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-![LeetCode](https://img.shields.io/badge/Platform-LeetCode-FFA116?style=flat-square&logo=leetcode&logoColor=white)
-![LeetHub](https://img.shields.io/badge/Synced%20via-LeetHub--3.0-2EA44F?style=flat-square)
-![Status](https://img.shields.io/badge/Focus-Clean%20Code%20%26%20TC%2FSC-8A2BE2?style=flat-square)
+Structured archive of C++ Data Structures & Algorithms solutions focused on optimal complexity, clean code, and edge-case discipline.
 
-Personal C++ Data Structures & Algorithms archive focused on clean implementations, edge-case discipline, and time/space complexity analysis.
+> **Standards:** Warning-free C++ · `Solution` class format · Explicit Time/Space complexity notes
 
-- **Focus Areas:** Hashing & Division Rule · Two Pointers · Linked Lists · Sorting · Core Patterns
-- **Workflow:** Local C++ practice → Warning-free `Solution` class → LeetCode & GitHub sync
+### Focus Areas
+`Hashing` · `Two Pointers` · `Linked Lists` · `Sorting` · `Core Patterns`
 
 ---
 
 <!---LeetCode Topics Start-->
-## Progress by Topic
+### Progress by Topic
 
-### Two Pointers
+#### Two Pointers
+| Problem | Difficulty |
+| :--- | :--- |
+| [0344-reverse-string](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0344-reverse-string/) | Easy |
 
-| Problem | Difficulty | Notes |
-| :--- | :---: | :--- |
-| [0344-reverse-string](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0344-reverse-string/) | 🟢 Easy | In-place swap · `O(n)` time, `O(1)` space |
-
-### String
-
-| Problem | Difficulty | Notes |
-| :--- | :---: | :--- |
-| [0344-reverse-string](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0344-reverse-string/) | 🟢 Easy | In-place swap · `O(n)` time, `O(1)` space |
+#### String
+| Problem | Difficulty |
+| :--- | :--- |
+| [0344-reverse-string](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0344-reverse-string/) | Easy |
 <!---LeetCode Topics End-->
+
+---
+*Synced automatically via [LeetHub-3.0](https://github.com/raphaelheinz/LeetHub-3.0)*
