@@ -13,7 +13,7 @@ Personal C++ Data Structures & Algorithms archive focused on clean implementatio
 ---
 
 <!---LeetCode Topics Start-->
-## Progress by Topic
+### Progress by Topic
 
 ### Two Pointers
 
