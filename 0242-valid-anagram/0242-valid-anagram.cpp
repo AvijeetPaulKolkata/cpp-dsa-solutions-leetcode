@@ -7,7 +7,7 @@ public:
             mpp[s[i]]++; //TC : O(1) 
             mpp[t[i]]--; //TC : O(1)
         }
-        for(const auto& it : mpp){ //TC: O(26) -> O(1)
+        for(const auto& it : mpp){ //SC: O(26) -> O(1)
             if(it.second != 0) return false;
         }
         return true;
