@@ -124,10 +124,27 @@ def extract_topics_from_text(text: str):
     return topics
 
 
+def extract_revisit_note(text: str):
+    match = re.search(
+        r"(?:revisit|todo)[^\n\r;)]*(?:;[^\n\r)]*)?",
+        text,
+        re.IGNORECASE,
+    )
+    if not match:
+        return None
+    cleaned = re.sub(r"\s+", " ", match.group(0)).strip(" *`.,:-")
+    if not cleaned:
+        return None
+    if cleaned.lower().startswith("revisit"):
+        return f"({cleaned})"
+    return f"(revisit; {cleaned})"
+
+
 def extract_metadata(folder: str):
     diff = None
     topics = []
     complexity_notes = []
+    revisit_notes = []
     cpp_code = ""
 
     for root, _, files in os.walk(folder):
@@ -144,6 +161,9 @@ def extract_metadata(folder: str):
                 for t in extract_topics_from_text(text):
                     if t not in topics:
                         topics.append(t)
+                rev = extract_revisit_note(text)
+                if rev and rev not in revisit_notes:
+                    revisit_notes.append(rev)
 
             elif lower.endswith(".cpp") and not cpp_code:
                 cpp_code = open(fpath, "r", encoding="utf-8", errors="ignore").read()
@@ -156,6 +176,10 @@ def extract_metadata(folder: str):
         if sc:
             complexity_notes.append(f"SC: `{sc.group(1).strip()}`")
 
+        rev = extract_revisit_note(cpp_code)
+        if rev and rev not in revisit_notes:
+            revisit_notes.append(rev)
+
         if not topics:
             inferred = []
             for topic_name, patterns in KEYWORD_TOPIC_RULES:
@@ -163,8 +187,42 @@ def extract_metadata(folder: str):
                     inferred.append(topic_name)
             topics = inferred[:2]
 
-    notes = " · ".join(complexity_notes) if complexity_notes else None
+    parts = []
+    if complexity_notes:
+        parts.append(" · ".join(complexity_notes))
+    if revisit_notes:
+        parts.append(f"*{revisit_notes[0]}*")
+
+    notes = " ".join(parts) if parts else None
     return diff, topics, notes
+
+
+def merge_notes(old_notes: str, new_notes: str | None) -> str:
+    old_clean = (old_notes or "").strip()
+    new_clean = (new_notes or "").strip()
+
+    old_rev = re.search(r"\*?\((?:revisit|todo)[^)\n]*\)\*?", old_clean, re.IGNORECASE)
+    new_rev = re.search(r"\*?\((?:revisit|todo)[^)\n]*\)\*?", new_clean, re.IGNORECASE)
+
+    rev_text = None
+    if new_rev:
+        rev_text = new_rev.group(0).strip("*")
+    elif old_rev:
+        rev_text = old_rev.group(0).strip("*")
+
+    base_notes = old_clean
+    if new_clean and ("Synced via LeetHub" in old_clean or not old_clean):
+        base_notes = re.sub(r"\*?\((?:revisit|todo)[^)\n]*\)\*?", "", new_clean, flags=re.IGNORECASE).strip()
+    elif new_clean and ("TC:" in new_clean or "SC:" in new_clean) and ("TC:" not in old_clean and "SC:" not in old_clean):
+        new_tc_sc = re.sub(r"\*?\((?:revisit|todo)[^)\n]*\)\*?", "", new_clean, flags=re.IGNORECASE).strip()
+        base_notes = f"{old_clean} · {new_tc_sc}".strip(" ·")
+
+    if not base_notes:
+        base_notes = "Synced via LeetHub-3.0"
+
+    if rev_text and rev_text.lower() not in base_notes.lower():
+        return f"{base_notes} *{rev_text}*"
+    return base_notes
 
 
 def ensure_section(sections, section_map, topic):
@@ -202,10 +260,7 @@ def main():
             _, (_, old_diff, old_notes) = existing_locs[0]
 
             final_diff = diff if diff else (old_diff if "Unknown" not in old_diff else "🟢 Easy")
-            if notes and ("Synced via LeetHub" in old_notes or not old_notes):
-                final_notes = notes
-            else:
-                final_notes = old_notes or (notes or "Solved via LeetHub-3.0")
+            final_notes = merge_notes(old_notes, notes)
 
             if any(t.lower() == "uncategorized" for t in existing_topics):
                 target_topics = topics or [DEFAULT_FALLBACK_TOPIC]
