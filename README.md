@@ -23,18 +23,12 @@
 | Problem | Difficulty | Notes |
 | :--- | :---: | :--- |
 | [0344-reverse-string](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0344-reverse-string/) | 🟢 Easy | In-place swap · `O(n)` time, `O(1)` space |
-| [0125-valid-palindrome](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0125-valid-palindrome/) | 🟢 Easy | Filter + reverse compare · `O(n)` time, `O(n)` space *(revisit with two-pointer)* |
+| [0125-valid-palindrome](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0125-valid-palindrome/) | 🟢 Easy | Filter + reverse compare · `O(n)` time, `O(n)` space *(revisit with two-pointer; TODO: `O(1)` space)* |
 
 ### String
 
 | Problem | Difficulty | Notes |
 | :--- | :---: | :--- |
 | [0344-reverse-string](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0344-reverse-string/) | 🟢 Easy | In-place swap · `O(n)` time, `O(1)` space |
-| [0125-valid-palindrome](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0125-valid-palindrome/) | 🟢 Easy | Filtered lowercase palindrome check · `O(n)` time, `O(n)` space *(TODO: `O(1)` space)* |
-
-### Uncategorized
-
-| Problem | Difficulty | Notes |
-| :--- | :---: | :--- |
-| [0242-valid-anagram](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0242-valid-anagram/) | 🟡 Unknown | Synced via LeetHub-3.0 *(categorize & add TC/SC)* |
+| [0125-valid-palindrome](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0125-valid-palindrome/) | 🟢 Easy | Filtered lowercase palindrome check · `O(n)` time, `O(n)` space *(revisit with two-pointer; TODO: `O(1)` space)* |
 <!---LeetCode Topics End-->
