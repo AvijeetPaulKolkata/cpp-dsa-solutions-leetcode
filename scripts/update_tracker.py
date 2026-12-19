@@ -4,7 +4,7 @@ import re
 README_PATH = "README.md"
 START_MARKER = "<!---LeetCode Topics Start-->"
 END_MARKER = "<!---LeetCode Topics End-->"
-REPO_BASE_URL = "https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main"
+REPO_BASE_URL = "https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/blob/main"
 
 PROBLEM_FOLDER_RE = re.compile(r"^\d{4}-[a-z0-9-]+$")
 LINK_RE = re.compile(r"^\[([^\]]+)\]\(([^)]+)\)$")
