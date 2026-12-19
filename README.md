@@ -32,7 +32,7 @@
 | [0344-reverse-string](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0344-reverse-string/) | 🟢 Easy | In-place swap · `O(n)` time, `O(1)` space |
 | [0125-valid-palindrome](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0125-valid-palindrome/) | 🟢 Easy | Filtered lowercase palindrome check · `O(n)` time, `O(n)` space *(revisit with two-pointer; TODO: `O(1)` space)* |
 
-### Uncategorized
+### Hash Table
 
 | Problem | Difficulty | Notes |
 | :--- | :---: | :--- |
