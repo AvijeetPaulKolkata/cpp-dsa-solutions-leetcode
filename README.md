@@ -22,15 +22,15 @@
 
 | Problem | Difficulty | Notes |
 | :--- | :---: | :--- |
-| [0344-reverse-string](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0344-reverse-string/) | 🟢 Easy | In-place swap · `O(n)` time, `O(1)` space |
-| [0125-valid-palindrome](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0125-valid-palindrome/) | 🟢 Easy | Filter + reverse compare · `O(n)` time, `O(n)` space *(revisit with two-pointer; TODO: `O(1)` space)* |
+| [0344-reverse-string](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0344-reverse-string/) | 🟢 Easy | In-place swap · `O(n)` time, `O(1)` space · TC: `O(n)` · SC: `O(1)` |
+| [0125-valid-palindrome](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0125-valid-palindrome/) | 🟢 Easy | Filter + reverse compare · `O(n)` time, `O(n)` space *(revisit with two-pointer; TODO: `O(1)` space)* · TC: `O(n) , SC : O(n)` · SC: `two-pointer approach` *(revisit; TODO: Revisit with O(1)* |
 
 ### String
 
 | Problem | Difficulty | Notes |
 | :--- | :---: | :--- |
-| [0344-reverse-string](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0344-reverse-string/) | 🟢 Easy | In-place swap · `O(n)` time, `O(1)` space |
-| [0125-valid-palindrome](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0125-valid-palindrome/) | 🟢 Easy | Filter + reverse compare · `O(n)` time, `O(n)` space *(revisit with two-pointer; TODO: `O(1)` space)* |
+| [0344-reverse-string](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0344-reverse-string/) | 🟢 Easy | In-place swap · `O(n)` time, `O(1)` space · TC: `O(n)` · SC: `O(1)` |
+| [0125-valid-palindrome](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0125-valid-palindrome/) | 🟢 Easy | Filter + reverse compare · `O(n)` time, `O(n)` space *(revisit with two-pointer; TODO: `O(1)` space)* · TC: `O(n) , SC : O(n)` · SC: `two-pointer approach` *(revisit; TODO: Revisit with O(1)* |
 | [0242-valid-anagram](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0242-valid-anagram/) | 🟢 Easy | TC: `O(n)` · SC: `O(26) -> O(1)` |
 
 ### Hash Table
