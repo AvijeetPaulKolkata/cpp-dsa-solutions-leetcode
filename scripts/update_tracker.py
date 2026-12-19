@@ -17,14 +17,55 @@ DIFF_MAP = {
     "hard": "🔴 Hard",
 }
 
-PRIMARY_TOPIC_OVERRIDES = {
-    "0242-valid-anagram": "Hash Table",
+TOPIC_ALIASES = {
+    "hash table": "Hash Table",
+    "hashing": "Hash Table",
+    "string": "String",
+    "strings": "String",
+    "two pointers": "Two Pointers",
+    "array": "Array",
+    "arrays": "Array",
+    "sorting": "Sorting",
+    "binary search": "Binary Search",
+    "sliding window": "Sliding Window",
+    "stack": "Stack",
+    "queue": "Queue",
+    "linked list": "Linked List",
+    "tree": "Tree",
+    "trees": "Tree",
+    "graph": "Graph",
+    "graphs": "Graph",
+    "dynamic programming": "Dynamic Programming",
+    "greedy": "Greedy",
+    "math": "Math",
+    "bit manipulation": "Bit Manipulation",
+    "recursion": "Recursion",
+    "heap": "Heap",
 }
+
+KEYWORD_TOPIC_RULES = [
+    ("Hash Table", [r"\bunordered_map\b", r"\bunordered_set\b", r"\bfreq\b", r"\bcount\[26\]\b", r"\bhash\b"]),
+    ("Two Pointers", [r"\bleft\b.*\bright\b", r"\bwhile\s*\(\s*l\s*<\s*r", r"\bswap\s*\("]),
+    ("Binary Search", [r"\bmid\s*=", r"\blower_bound\b", r"\bupper_bound\b"]),
+    ("Sliding Window", [r"\bwindow\b", r"\bshrink\b"]),
+    ("Dynamic Programming", [r"\bdp\s*\[", r"\bmemo\b"]),
+    ("String", [r"\bstd::string\b", r"\bstring\b", r"\banagram\b", r"\bpalindrome\b"]),
+]
+
+
+def normalize_topic(name: str) -> str:
+    cleaned = re.sub(r"\s+", " ", name).strip(" -*`.,:/")
+    if not cleaned:
+        return ""
+    key = cleaned.lower()
+    if key in TOPIC_ALIASES:
+        return TOPIC_ALIASES[key]
+    return cleaned.title()
 
 
 def parse_sections(block: str):
     sections = []
-    slug_location = {}
+    slug_locations = {}
     current_topic = None
     current_rows = {}
 
@@ -47,56 +88,90 @@ def parse_sections(block: str):
                 notes = " | ".join(parts[2:])
                 row = (url, diff, notes)
                 current_rows[slug] = row
-                if slug not in slug_location:
-                    slug_location[slug] = (current_topic, row)
+                slug_locations.setdefault(slug, []).append((current_topic, row))
 
     if current_topic is not None:
         sections.append((current_topic, current_rows))
 
-    return sections, slug_location
+    return sections, slug_locations
+
+
+def extract_topics_from_text(text: str):
+    topics = []
+    seen = set()
+
+    def add_topic(raw: str):
+        norm = normalize_topic(raw)
+        if norm and norm.lower() not in {"topics", "related topics", "companies", "similar questions"}:
+            if norm not in seen:
+                seen.add(norm)
+                topics.append(norm)
+
+    for block in re.findall(r"(?:Topics|Related Topics)[\s\S]{0,1200}", text, re.IGNORECASE):
+        for m in re.findall(r"\[([A-Za-z0-9 &/-]+)\]", block):
+            add_topic(m)
+        for m in re.findall(r">([A-Za-z0-9 &/-]+)</(?:a|span|div|li|code)", block):
+            add_topic(m)
+        for m in re.findall(r"(?:^|\n)\s*[-*]\s*([A-Za-z0-9 &/-]+)", block):
+            add_topic(m)
+
+    for line in text.splitlines():
+        if re.search(r"\b(topic|topics|tag|tags)\b", line, re.IGNORECASE) and ":" in line:
+            after = line.split(":", 1)[1]
+            for part in re.split(r"[,;|/]", after):
+                add_topic(part)
+
+    return topics
 
 
 def extract_metadata(folder: str):
     diff = None
     topics = []
     complexity_notes = []
+    cpp_code = ""
 
-    readme_file = os.path.join(folder, "README.md")
-    if os.path.isfile(readme_file):
-        text = open(readme_file, "r", encoding="utf-8", errors="ignore").read()
+    for root, _, files in os.walk(folder):
+        for fname in sorted(files):
+            fpath = os.path.join(root, fname)
+            lower = fname.lower()
 
-        d_match = re.search(r"\b(Easy|Medium|Hard)\b", text, re.IGNORECASE)
-        if d_match:
-            diff = DIFF_MAP[d_match.group(1).lower()]
+            if lower.endswith(".md"):
+                text = open(fpath, "r", encoding="utf-8", errors="ignore").read()
+                if diff is None:
+                    d_match = re.search(r"\b(Easy|Medium|Hard)\b", text, re.IGNORECASE)
+                    if d_match:
+                        diff = DIFF_MAP[d_match.group(1).lower()]
+                for t in extract_topics_from_text(text):
+                    if t not in topics:
+                        topics.append(t)
 
-        t_block = re.search(
-            r"(?:Topics|Related Topics)[\s\S]{0,800}", text, re.IGNORECASE
-        )
-        if t_block:
-            block = t_block.group(0)
-            found = re.findall(r"\[([A-Za-z0-9 &/-]+)\]", block)
-            if not found:
-                found = re.findall(r">([A-Za-z0-9 &/-]+)</(?:a|span|div)", block)
-            if not found:
-                found = [
-                    x.strip(" -*`")
-                    for x in re.findall(r"[-*]\s*([A-Za-z0-9 &/-]+)", block)
-                ]
-            topics = [t.strip() for t in found if t.strip()]
+            elif lower.endswith(".cpp") and not cpp_code:
+                cpp_code = open(fpath, "r", encoding="utf-8", errors="ignore").read()
 
-    for fname in sorted(os.listdir(folder)):
-        if fname.endswith(".cpp"):
-            code = open(os.path.join(folder, fname), "r", encoding="utf-8", errors="ignore").read()
-            tc = re.search(r"(?:TC|Time(?:\s+Complexity)?)[:\s]+([^\n/]+)", code, re.IGNORECASE)
-            sc = re.search(r"(?:SC|Space(?:\s+Complexity)?)[:\s]+([^\n/]+)", code, re.IGNORECASE)
-            if tc:
-                complexity_notes.append(f"TC: `{tc.group(1).strip()}`")
-            if sc:
-                complexity_notes.append(f"SC: `{sc.group(1).strip()}`")
-            break
+    if cpp_code:
+        tc = re.search(r"(?:TC|Time(?:\s+Complexity)?)[:\s]+([^\n/]+)", cpp_code, re.IGNORECASE)
+        sc = re.search(r"(?:SC|Space(?:\s+Complexity)?)[:\s]+([^\n/]+)", cpp_code, re.IGNORECASE)
+        if tc:
+            complexity_notes.append(f"TC: `{tc.group(1).strip()}`")
+        if sc:
+            complexity_notes.append(f"SC: `{sc.group(1).strip()}`")
+
+        if not topics:
+            inferred = []
+            for topic_name, patterns in KEYWORD_TOPIC_RULES:
+                if any(re.search(p, cpp_code, re.IGNORECASE) for p in patterns):
+                    inferred.append(topic_name)
+            topics = inferred[:2]
 
     notes = " · ".join(complexity_notes) if complexity_notes else None
     return diff, topics, notes
+
+
+def ensure_section(sections, section_map, topic):
+    if topic not in section_map:
+        section_map[topic] = {}
+        sections.append((topic, section_map[topic]))
+    return section_map[topic]
 
 
 def main():
@@ -109,7 +184,7 @@ def main():
     before, rest = content.split(START_MARKER, 1)
     old_block, after = rest.split(END_MARKER, 1)
 
-    sections, slug_location = parse_sections(old_block)
+    sections, slug_locations = parse_sections(old_block)
     section_map = {topic: rows for topic, rows in sections}
 
     folders = sorted(
@@ -121,41 +196,37 @@ def main():
         diff, topics, notes = extract_metadata(slug)
         url = f"{REPO_BASE_URL}/{slug}/"
 
-        if slug in slug_location:
-            existing_topic, (old_url, old_diff, old_notes) = slug_location[slug]
-            final_url = old_url or url
-            final_diff = diff if diff else (old_diff if "Unknown" not in old_diff else "🟢 Easy")
+        if slug in slug_locations:
+            existing_locs = slug_locations[slug]
+            existing_topics = [t for t, _ in existing_locs]
+            _, (_, old_diff, old_notes) = existing_locs[0]
 
+            final_diff = diff if diff else (old_diff if "Unknown" not in old_diff else "🟢 Easy")
             if notes and ("Synced via LeetHub" in old_notes or not old_notes):
                 final_notes = notes
             else:
                 final_notes = old_notes or (notes or "Solved via LeetHub-3.0")
 
-            target_topic = existing_topic
-            if existing_topic.lower() == "uncategorized":
-                target_topic = (
-                    PRIMARY_TOPIC_OVERRIDES.get(slug)
-                    or (topics[0] if topics else DEFAULT_FALLBACK_TOPIC)
-                )
-                section_map[existing_topic].pop(slug, None)
+            if any(t.lower() == "uncategorized" for t in existing_topics):
+                target_topics = topics or [DEFAULT_FALLBACK_TOPIC]
+                for t in existing_topics:
+                    section_map.get(t, {}).pop(slug, None)
+            else:
+                target_topics = list(dict.fromkeys(existing_topics + topics)) if topics else existing_topics
 
-            section_map.setdefault(target_topic, {})
-            if target_topic not in dict(sections):
-                sections.append((target_topic, section_map[target_topic]))
-            section_map[target_topic][slug] = (final_url, final_diff, final_notes)
+            for topic in target_topics:
+                rows = ensure_section(sections, section_map, topic)
+                old_row_url = section_map.get(topic, {}).get(slug, (url,))[0]
+                rows[slug] = (old_row_url or url, final_diff, final_notes)
             continue
 
-        target_topic = (
-            PRIMARY_TOPIC_OVERRIDES.get(slug)
-            or (topics[0] if topics else DEFAULT_FALLBACK_TOPIC)
-        )
+        target_topics = topics or [DEFAULT_FALLBACK_TOPIC]
         final_diff = diff or "🟢 Easy"
         final_notes = notes or "Synced via LeetHub-3.0"
 
-        section_map.setdefault(target_topic, {})
-        if target_topic not in dict(sections):
-            sections.append((target_topic, section_map[target_topic]))
-        section_map[target_topic][slug] = (url, final_diff, final_notes)
+        for topic in target_topics:
+            rows = ensure_section(sections, section_map, topic)
+            rows[slug] = (url, final_diff, final_notes)
 
     sections = [(t, r) for t, r in sections if r]
 
