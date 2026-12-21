@@ -40,4 +40,10 @@
 | :--- | :---: | :--- |
 | [0242-valid-anagram](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0242-valid-anagram/) | 🟢 Easy | TC: `O(n)` · SC: `O(26) -> O(1)` |
 | [0001-two-sum](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0001-two-sum/) | 🟢 Easy | TC: `O(n)` · SC: `O(n)` |
+
+### General
+
+| Problem | Difficulty | Notes |
+| :--- | :---: | :--- |
+| [2104-sum-of-subarray-ranges](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/2104-sum-of-subarray-ranges/) | 🟡 Medium | TC: `O(n)` · SC: `O(1)` *(revisit; TODO Revisit after learning stack need to make it TC O(n)* |
 <!---LeetCode Topics End-->
