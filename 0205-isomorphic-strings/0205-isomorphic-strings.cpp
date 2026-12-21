@@ -21,5 +21,5 @@ public:
         return true;
     }
 };
-//TC: O(n) avg and O(n^2) worst Case
-//SC:O(1)
+// TC: O(n) avg and O(n^2) worst Case
+// SC:O(1)
