@@ -33,7 +33,7 @@
 | [0125-valid-palindrome](https://github.com/AvijeetPaulKolkata/LeetCode--CPP-DSA-Practice/tree/main/0125-valid-palindrome/) | 🟢 Easy | Filter + reverse compare · `O(n)` time, `O(n)` space *(revisit with two-pointer; TODO: `O(1)` space)* · TC: `O(n) , SC : O(n)` · SC: `two-pointer approach` *(revisit; TODO: Revisit with O(1)* |
 | [0242-valid-anagram](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0242-valid-anagram/) | 🟢 Easy | TC: `O(n)` · SC: `O(26) -> O(1)` |
 | [0796-rotate-string](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0796-rotate-string/) | 🟢 Easy | TC: `O(n (for s) x n(for Goal) ) = O(n^2)` · SC: `O (n(for s) + n(for another s) ) = O(2n) = O(n) & TC: O(n (for s) x n(for Goal) ) = O(n^2)` |
-| [0205-isomorphic-strings](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0205-isomorphic-strings/) | 🟢 Easy | TC: `O(n)` |
+| [0205-isomorphic-strings](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0205-isomorphic-strings/) | 🟢 Easy | TC: `O(n)` avg and `O(n^2)` worst Case · SC: `O(1)` |
 
 ### Hash Table
 
@@ -41,7 +41,7 @@
 | :--- | :---: | :--- |
 | [0242-valid-anagram](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0242-valid-anagram/) | 🟢 Easy | TC: `O(n)` · SC: `O(26) -> O(1)` |
 | [0001-two-sum](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0001-two-sum/) | 🟢 Easy | TC: `O(n)` · SC: `O(n)` |
-| [0205-isomorphic-strings](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0205-isomorphic-strings/) | 🟢 Easy | TC: `O(n)` |
+| [0205-isomorphic-strings](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0205-isomorphic-strings/) | 🟢 Easy | TC: `O(n)` avg and `O(n^2)` worst Case · SC: `O(1)` |
 
 ### General
 
