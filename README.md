@@ -39,4 +39,5 @@
 | Problem | Difficulty | Notes |
 | :--- | :---: | :--- |
 | [0242-valid-anagram](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0242-valid-anagram/) | 🟢 Easy | TC: `O(n)` · SC: `O(26) -> O(1)` |
+| [0001-two-sum](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0001-two-sum/) | 🟢 Easy | TC: `O(n)` · SC: `O(n)` |
 <!---LeetCode Topics End-->
