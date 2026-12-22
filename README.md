@@ -8,6 +8,8 @@
 ![Automation](https://img.shields.io/badge/Synced%20via-LeetHub%20%2B%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white&labelColor=0d1117)
 [![LeetCode Profile](https://img.shields.io/badge/LeetCode-Avijeet%20Paul-FFA116?style=flat-square&logo=leetcode&logoColor=white&labelColor=0d1117)](https://leetcode.com/u/avijeet_paul/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Avijeet%20Paul-0A66C2?style=flat-square&logo=linkedin&logoColor=white&labelColor=0d1117)](https://www.linkedin.com/in/avijeet-paul-554784392/)
+[![Gmail](https://img.shields.io/badge/Gmail-avijeetpaul100%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white&labelColor=0d1117)](mailto:avijeetpaul100@gmail.com)
+[![iCloud Mail](https://img.shields.io/badge/iCloud-avijeetpaul%40icloud.com-3693F3?style=flat-square&logo=apple&logoColor=white&labelColor=0d1117)](mailto:avijeetpaul@icloud.com)
 
 ###  Curated C++ DSA solutions emphasizing clean code, edge-case handling, and optimal time/space complexity.
 
