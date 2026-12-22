@@ -4,6 +4,10 @@
 ![LeetCode](https://img.shields.io/badge/Platform-LeetCode-FFA116?style=flat-square&logo=leetcode&logoColor=white)
 ![LeetHub](https://img.shields.io/badge/Synced%20via-LeetHub--3.0-2EA44F?style=flat-square)
 ![Status](https://img.shields.io/badge/Focus-Clean%20Code%20%26%20TC%2FSC-8A2BE2?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-success?style=flat-square&labelColor=0d1117)
+![Automation](https://img.shields.io/badge/Synced%20via-LeetHub%20%2B%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white&labelColor=0d1117)
+[![LeetCode Profile](https://img.shields.io/badge/LeetCode-Avijeet%20Paul-FFA116?style=flat-square&logo=leetcode&logoColor=white&labelColor=0d1117)](https://leetcode.com/u/avijeet_paul/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Avijeet%20Paul-0A66C2?style=flat-square&logo=linkedin&logoColor=white&labelColor=0d1117)](https://www.linkedin.com/in/avijeet-paul-554784392/)
 
 ###  Curated C++ DSA solutions emphasizing clean code, edge-case handling, and optimal time/space complexity.
 
@@ -12,6 +16,18 @@
   - **Algorithms & Patterns:** Two Pointers · Sliding Window · Binary Search · Sorting · Prefix Sum · Recursion & Backtracking · Greedy · Dynamic Programming · Bit Manipulation · Divide & Conquer
 - **Workflow:** Local C++ practice → Warning-free `Solution` class (explicit TC/SC) → LeetCode & GitHub sync
 
+
+## How It Works (Automated Tracking)
+
+This repository stays up to date automatically using a lightweight CI/CD pipeline:
+
+1. **Sync via LeetHub 3.0:** When a C++ solution is accepted on LeetCode, LeetHub 3.0 pushes the code and metadata directly to this repository.
+2. **GitHub Actions Worker (`.github/workflows/`):** Every new push triggers an automated workflow on an Ubuntu runner that checks out the repository and sets up Python.
+3. **Python Tracker (`scripts/update_tracker.py`):** The script scans all problem folders (skipping non-problem directories), extracts time/space complexity annotations and `TODO` revisit notes, and organizes solved problems by topic.
+4. **Auto-Commit:** If any entries change, `github-actions[bot]` commits the updated index back to `main`, keeping this `README.md` synced without manual edits.
+
+
+> **Local Setup:** Solutions are written, dry-run, and tested locally in C++ (VS Code) before submission.
 
 ---
 
