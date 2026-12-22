@@ -2,7 +2,6 @@
 
 ![C++](https://img.shields.io/badge/Language-C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 ![LeetCode](https://img.shields.io/badge/Platform-LeetCode-FFA116?style=flat-square&logo=leetcode&logoColor=white)
-![LeetHub](https://img.shields.io/badge/Synced%20via-LeetHub--3.0-2EA44F?style=flat-square)
 ![Status](https://img.shields.io/badge/Focus-Clean%20Code%20%26%20TC%2FSC-8A2BE2?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-success?style=flat-square&labelColor=0d1117)
 ![Automation](https://img.shields.io/badge/Synced%20via-LeetHub%20%2B%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white&labelColor=0d1117)
