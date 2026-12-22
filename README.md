@@ -54,6 +54,7 @@ This repository stays up to date automatically using a lightweight CI/CD pipelin
 | [0205-isomorphic-strings](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0205-isomorphic-strings/) | 🟢 Easy | TC: `O(n)` avg and `O(n^2)` worst Case · SC: `O(1)` |
 | [0451-sort-characters-by-frequency](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0451-sort-characters-by-frequency/) | 🟡 Medium | TC: `O(n)` · SC: `O(1)` |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/3545-minimum-deletions-for-at-most-k-distinct-characters/) | 🟢 Easy | TC: `O(n)` · SC : `O(1) [O(k) where k <= 26 distinct chars.]` |
+| [0014-longest-common-prefix](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0014-longest-common-prefix/) | 🟢 Easy | TC: `O(NlogN x L), L = strs[i].length , Sc: O(logN)` · SC: `O(logN)` *(revisit; TODO: Revisit with more optimization)* |
 
 ### Hash Table
 
