@@ -71,4 +71,5 @@ This repository stays up to date automatically using a lightweight CI/CD pipelin
 | Problem | Difficulty | Notes |
 | :--- | :---: | :--- |
 | [2104-sum-of-subarray-ranges](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/2104-sum-of-subarray-ranges/) | 🟡 Medium | TC: `O(n)` · SC: `O(1)` *(revisit; TODO Revisit after learning stack need to make it TC O(n)* |
+| [0009-palindrome-number](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0009-palindrome-number/) | 🟢 Easy | TC: `O(log base 10 x)` · SC: `O(1)` |
 <!---LeetCode Topics End-->
