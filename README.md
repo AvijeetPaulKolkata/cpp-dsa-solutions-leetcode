@@ -72,4 +72,5 @@ This repository stays up to date automatically using a lightweight CI/CD pipelin
 | [2104-sum-of-subarray-ranges](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/2104-sum-of-subarray-ranges/) | 🟡 Medium | TC: `O(n)` · SC: `O(1)` *(revisit; TODO Revisit after learning stack need to make it TC O(n)* |
 | [0009-palindrome-number](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0009-palindrome-number/) | 🟢 Easy | TC: `O(log base 10 x)` · SC: `O(1)` |
 | [0172-factorial-trailing-zeroes](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0172-factorial-trailing-zeroes/) | 🟡 Medium | TC: `O(log base 5 n)` · SC: `O(1)` |
+| [0509-fibonacci-number](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0509-fibonacci-number/) | 🟢 Easy | TC: `O(1)` · SC: `O(N)` *(revisit; TODO: Revisit Optimize -> TC: O(N)* |
 <!---LeetCode Topics End-->
