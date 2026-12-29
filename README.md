@@ -54,6 +54,7 @@ This repository stays up to date automatically using a lightweight CI/CD pipelin
 | [0451-sort-characters-by-frequency](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0451-sort-characters-by-frequency/) | 🟡 Medium | TC: `O(n)` · SC: `O(1)` |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/3545-minimum-deletions-for-at-most-k-distinct-characters/) | 🟢 Easy | TC: `O(n)` · SC : `O(1) [O(k) where k <= 26 distinct chars.]` |
 | [0014-longest-common-prefix](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0014-longest-common-prefix/) | 🟢 Easy | TC: `O(NlogN x L), L = strs[i].length , Sc: O(logN)` · SC: `O(logN)` *(revisit; TODO: Revisit with more optimization)* |
+| [0009-palindrome-number](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0009-palindrome-number/) | 🟢 Easy | TC: `O(log base 10 x)` · SC: `O(1)` |
 
 ### Hash Table
 
@@ -69,9 +70,16 @@ This repository stays up to date automatically using a lightweight CI/CD pipelin
 
 | Problem | Difficulty | Notes |
 | :--- | :---: | :--- |
-| [2104-sum-of-subarray-ranges](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/2104-sum-of-subarray-ranges/) | 🟡 Medium | TC: `O(n)` · SC: `O(1)` *(revisit; TODO Revisit after learning stack need to make it TC O(n)* |
-| [0009-palindrome-number](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0009-palindrome-number/) | 🟢 Easy | TC: `O(log base 10 x)` · SC: `O(1)` |
 | [0172-factorial-trailing-zeroes](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0172-factorial-trailing-zeroes/) | 🟡 Medium | TC: `O(log base 5 n)` · SC: `O(1)` |
 | [0509-fibonacci-number](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0509-fibonacci-number/) | 🟢 Easy | TC: `O(2^N + 1)` --> `O(2^N)`, SC: `O(N)` (recursion stack depth) *(revisit; TODO: Revisit Optimize -> TC: `O(N)`, SC: `O(1)`* *(revisit; TODO: Revisit Optimize -> TC: O(N)* |
+
+### Array
+
+| Problem | Difficulty | Notes |
+| :--- | :---: | :--- |
+| [0001-two-sum](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0001-two-sum/) | 🟢 Easy | TC: `O(n)` · SC: `O(n)` |
+| [0014-longest-common-prefix](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0014-longest-common-prefix/) | 🟢 Easy | TC: `O(NlogN x L), L = strs[i].length , Sc: O(logN)` · SC: `O(logN)` *(revisit; TODO: Revisit with more optimization)* |
+| [0344-reverse-string](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0344-reverse-string/) | 🟢 Easy | In-place swap · `O(n)` time, `O(1)` space · TC: `O(n)` · SC: `O(1)` |
 | [1752-check-if-array-is-sorted-and-rotated](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/1752-check-if-array-is-sorted-and-rotated/) | 🟢 Easy | TC: `O(N^2)` · SC: `O(N)` *(revisit; TODO : Revisit O(N)* |
+| [2104-sum-of-subarray-ranges](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/2104-sum-of-subarray-ranges/) | 🟡 Medium | TC: `O(n)` · SC: `O(1)` *(revisit; TODO Revisit after learning stack need to make it TC O(n)* |
 <!---LeetCode Topics End-->
