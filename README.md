@@ -73,5 +73,5 @@ This repository stays up to date automatically using a lightweight CI/CD pipelin
 | [0009-palindrome-number](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0009-palindrome-number/) | 🟢 Easy | TC: `O(log base 10 x)` · SC: `O(1)` |
 | [0172-factorial-trailing-zeroes](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0172-factorial-trailing-zeroes/) | 🟡 Medium | TC: `O(log base 5 n)` · SC: `O(1)` |
 | [0509-fibonacci-number](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0509-fibonacci-number/) | 🟢 Easy | TC: `O(2^N + 1)` --> `O(2^N)`, SC: `O(N)` (recursion stack depth) *(revisit; TODO: Revisit Optimize -> TC: `O(N)`, SC: `O(1)`* *(revisit; TODO: Revisit Optimize -> TC: O(N)* |
-| [1752-check-if-array-is-sorted-and-rotated](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/1752-check-if-array-is-sorted-and-rotated/) | 🟢 Easy | TC: `O(N)` · SC: `O(N)` *(revisit; TODO : Revisit O(N)* |
+| [1752-check-if-array-is-sorted-and-rotated](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/1752-check-if-array-is-sorted-and-rotated/) | 🟢 Easy | TC: `O(N^2)` · SC: `O(N)` *(revisit; TODO : Revisit O(N)* |
 <!---LeetCode Topics End-->
