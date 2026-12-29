@@ -7,6 +7,7 @@ END_MARKER = "<!---LeetCode Topics End-->"
 REPO_BASE_URL = "https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main"
 
 DEFAULT_FALLBACK_TOPIC = "General"
+FALLBACK_TOPIC_NAMES = {"general", "uncategorized", "unknown"}
 
 PROBLEM_FOLDER_RE = re.compile(r"^\d{4}-[a-z0-9-]+$")
 LINK_RE = re.compile(r"^\[([^\]]+)\]\(([^)]+)\)$")
@@ -29,6 +30,7 @@ TOPIC_ALIASES = {
     "binary search": "Binary Search",
     "sliding window": "Sliding Window",
     "stack": "Stack",
+    "monotonic stack": "Stack",
     "queue": "Queue",
     "linked list": "Linked List",
     "tree": "Tree",
@@ -36,6 +38,7 @@ TOPIC_ALIASES = {
     "graph": "Graph",
     "graphs": "Graph",
     "dynamic programming": "Dynamic Programming",
+    "dp": "Dynamic Programming",
     "greedy": "Greedy",
     "math": "Math",
     "bit manipulation": "Bit Manipulation",
@@ -45,11 +48,14 @@ TOPIC_ALIASES = {
 
 KEYWORD_TOPIC_RULES = [
     ("Hash Table", [r"\bunordered_map\b", r"\bunordered_set\b", r"\bfreq\b", r"\bcount\[26\]\b", r"\bhash\b"]),
+    ("Stack", [r"\bstd::stack\b", r"\bstack\s*<", r"\bmonotonic\b"]),
     ("Two Pointers", [r"\bleft\b.*\bright\b", r"\bwhile\s*\(\s*l\s*<\s*r", r"\bswap\s*\("]),
     ("Binary Search", [r"\bmid\s*=", r"\blower_bound\b", r"\bupper_bound\b"]),
     ("Sliding Window", [r"\bwindow\b", r"\bshrink\b"]),
     ("Dynamic Programming", [r"\bdp\s*\[", r"\bmemo\b"]),
     ("String", [r"\bstd::string\b", r"\bstring\b", r"\banagram\b", r"\bpalindrome\b"]),
+    ("Array", [r"\bvector\s*<", r"\bnums\b", r"%\s*nums\.size\(\)", r"%\s*n\b"]),
+    ("Math", [r"\bgcd\b", r"\blcm\b", r"\bfactorial\b", r"\bprime\b"]),
 ]
 
 
@@ -102,22 +108,23 @@ def extract_topics_from_text(text: str):
 
     def add_topic(raw: str):
         norm = normalize_topic(raw)
-        if norm and norm.lower() not in {"topics", "related topics", "companies", "similar questions"}:
+        if norm and norm.lower() not in {"topics", "related topics", "companies", "similar questions"} | FALLBACK_TOPIC_NAMES:
             if norm not in seen:
                 seen.add(norm)
                 topics.append(norm)
 
-    for block in re.findall(r"(?:Topics|Related Topics)[\s\S]{0,1200}", text, re.IGNORECASE):
-        for m in re.findall(r"\[([A-Za-z0-9 &/-]+)\]", block):
+    for block in re.findall(r"(?:Topics|Related Topics)[\s\S]{0,1500}", text, re.IGNORECASE):
+        plain = re.sub(r"<[^>]+>", " ", block)
+        for m in re.findall(r"\[([A-Za-z0-9 &/-]+)\]", plain):
             add_topic(m)
-        for m in re.findall(r">([A-Za-z0-9 &/-]+)</(?:a|span|div|li|code)", block):
-            add_topic(m)
-        for m in re.findall(r"(?:^|\n)\s*[-*]\s*([A-Za-z0-9 &/-]+)", block):
-            add_topic(m)
+        for line in plain.splitlines():
+            line = line.strip(" -*•|")
+            if re.match(r"^[A-Za-z][A-Za-z0-9 &/-]{1,35}$", line):
+                add_topic(line)
 
     for line in text.splitlines():
         if re.search(r"\b(topic|topics|tag|tags)\b", line, re.IGNORECASE) and ":" in line:
-            after = line.split(":", 1)[1]
+            after = re.sub(r"<[^>]+>", " ", line.split(":", 1)[1])
             for part in re.split(r"[,;|/]", after):
                 add_topic(part)
 
@@ -125,11 +132,7 @@ def extract_topics_from_text(text: str):
 
 
 def extract_revisit_note(text: str):
-    match = re.search(
-        r"(?:revisit|todo)[^\n\r;)]*(?:;[^\n\r)]*)?",
-        text,
-        re.IGNORECASE,
-    )
+    match = re.search(r"(?:revisit|todo)[^\n\r;)]*", text, re.IGNORECASE)
     if not match:
         return None
     cleaned = re.sub(r"\s+", " ", match.group(0)).strip(" *`.,:-")
@@ -145,7 +148,7 @@ def extract_metadata(folder: str):
     topics = []
     complexity_notes = []
     revisit_notes = []
-    cpp_code = ""
+    cpp_texts = []
 
     for root, _, files in os.walk(folder):
         for fname in sorted(files):
@@ -165,9 +168,10 @@ def extract_metadata(folder: str):
                 if rev and rev not in revisit_notes:
                     revisit_notes.append(rev)
 
-            elif lower.endswith(".cpp") and not cpp_code:
-                cpp_code = open(fpath, "r", encoding="utf-8", errors="ignore").read()
+            elif lower.endswith(".cpp"):
+                cpp_texts.append(open(fpath, "r", encoding="utf-8", errors="ignore").read())
 
+    cpp_code = "\n\n".join(cpp_texts)
     if cpp_code:
         tc = re.search(r"(?:TC|Time(?:\s+Complexity)?)[:\s]+([^\n/]+)", cpp_code, re.IGNORECASE)
         sc = re.search(r"(?:SC|Space(?:\s+Complexity)?)[:\s]+([^\n/]+)", cpp_code, re.IGNORECASE)
@@ -187,6 +191,13 @@ def extract_metadata(folder: str):
                     inferred.append(topic_name)
             topics = inferred[:2]
 
+    if not topics:
+        folder_lower = folder.lower()
+        if "array" in folder_lower or "subarray" in folder_lower:
+            topics = ["Array"]
+        elif "string" in folder_lower or "palindrome" in folder_lower:
+            topics = ["String"]
+
     parts = []
     if complexity_notes:
         parts.append(" · ".join(complexity_notes))
@@ -204,11 +215,7 @@ def merge_notes(old_notes: str, new_notes: str | None) -> str:
     old_rev = re.search(r"\*?\((?:revisit|todo)[^)\n]*\)\*?", old_clean, re.IGNORECASE)
     new_rev = re.search(r"\*?\((?:revisit|todo)[^)\n]*\)\*?", new_clean, re.IGNORECASE)
 
-    rev_text = None
-    if new_rev:
-        rev_text = new_rev.group(0).strip("*")
-    elif old_rev:
-        rev_text = old_rev.group(0).strip("*")
+    rev_text = (new_rev or old_rev).group(0).strip("*") if (new_rev or old_rev) else None
 
     base_notes = old_clean
     if new_clean and ("Synced via LeetHub" in old_clean or not old_clean):
@@ -262,12 +269,14 @@ def main():
             final_diff = diff if diff else (old_diff if "Unknown" not in old_diff else "🟢 Easy")
             final_notes = merge_notes(old_notes, notes)
 
-            if any(t.lower() == "uncategorized" for t in existing_topics):
-                target_topics = topics or [DEFAULT_FALLBACK_TOPIC]
+            if topics:
                 for t in existing_topics:
-                    section_map.get(t, {}).pop(slug, None)
+                    if t.lower() in FALLBACK_TOPIC_NAMES:
+                        section_map.get(t, {}).pop(slug, None)
+                kept_topics = [t for t in existing_topics if t.lower() not in FALLBACK_TOPIC_NAMES]
+                target_topics = list(dict.fromkeys(kept_topics + topics))
             else:
-                target_topics = list(dict.fromkeys(existing_topics + topics)) if topics else existing_topics
+                target_topics = existing_topics or [DEFAULT_FALLBACK_TOPIC]
 
             for topic in target_topics:
                 rows = ensure_section(sections, section_map, topic)
