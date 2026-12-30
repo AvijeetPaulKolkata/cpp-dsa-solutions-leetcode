@@ -80,6 +80,6 @@ This repository stays up to date automatically using a lightweight CI/CD pipelin
 | [0001-two-sum](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0001-two-sum/) | 🟢 Easy | TC: `O(n)` · SC: `O(n)` |
 | [0014-longest-common-prefix](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0014-longest-common-prefix/) | 🟢 Easy | TC: `O(NlogN x L), L = strs[i].length , Sc: O(logN)` · SC: `O(logN)` *(revisit; TODO: Revisit with more optimization)* |
 | [0344-reverse-string](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/0344-reverse-string/) | 🟢 Easy | In-place swap · `O(n)` time, `O(1)` space · TC: `O(n)` · SC: `O(1)` |
-| [1752-check-if-array-is-sorted-and-rotated](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/1752-check-if-array-is-sorted-and-rotated/) | 🟢 Easy | TC: `O(N^2)` · SC: `O(N)` *(revisit; TODO : Revisit O(N)* *(Revisited TC: O(N)* |
+| [1752-check-if-array-is-sorted-and-rotated](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/1752-check-if-array-is-sorted-and-rotated/) | 🟢 Easy | TC: `O(N^2)` · SC: `O(N)` *(revisit; TODO : Revisit O(N)* ----> *(Revisited TC: O(N) · SC: `O(1)` * |
 | [2104-sum-of-subarray-ranges](https://github.com/AvijeetPaulKolkata/cpp-dsa-solutions-leetcode/tree/main/2104-sum-of-subarray-ranges/) | 🟡 Medium | TC: `O(n)` · SC: `O(1)` *(revisit; TODO Revisit after learning stack need to make it TC O(n)* |
 <!---LeetCode Topics End-->
